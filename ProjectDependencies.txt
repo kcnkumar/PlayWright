@@ -1,0 +1,19 @@
+> to read CSV
+npm i papaparse
+
+to read xlsx- Excel
+npm i xlsx
+
+allure report - for adoption gothrough https://allurereport.org/docs/v2/install/
+npm install -g allure
+https://allurereport.org/docs/playwright/
+
+
+
+To run on specific env on windows machine
+
+$env:ENV="qa"; npx playwright test
+
+For Mac/Linux
+
+ENV=qa npx playwright test
