@@ -8,9 +8,6 @@ node_modules/
 /playwright/.auth/
 
 
-# env files (credentials)
-config/.env .*
-! config/ . env . example
 
 # reports
 reports/
@@ -21,13 +18,19 @@ test-results/
 blob-report/
 blob-shard -* /
 all-blob-reports/
-
+reporting-labs.history.json
 # build
 dist/
-
+reporting-labs/
 # auth
 src/data/auth.json
 
 # OS files
 .DS Store
 Thumbs.db
+.vscode
+
+
+# env files (credentials)
+config/.env.*
+! config/ .env.example

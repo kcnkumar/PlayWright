@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import reportingLabs from './reporting-labs.config';
 
 /**
  * Read environment variables from file.
@@ -27,7 +28,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['html'], ["allure-playwright"]],
+  reporter: [['html'], ["allure-playwright"],['reporting-labs', reportingLabs],],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -43,10 +44,15 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
+      name: 'chromium-ui',
+      testIgnore:'**/api/**',
       use: { ...devices['Desktop Chrome'] },
     },
-
+{
+      name: 'api',
+      testMatch:'**/api/*.spec.ts',
+      use: { ...devices['Desktop Chrome'] },
+    },
     /*   {
          name: 'firefox',
          use: { ...devices['Desktop Firefox'] },

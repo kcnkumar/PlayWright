@@ -17,3 +17,11 @@ $env:ENV="qa"; npx playwright test
 For Mac/Linux
 
 ENV=qa npx playwright test
+
+buffer package for authentication tests
+
+//https://learning.postman.com/docs/use/send-requests/authorization/authorization-types#basic-auth
+
+for authentication test endpoints
+
+app.reqres.in/dashboard

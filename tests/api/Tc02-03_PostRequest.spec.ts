@@ -1,5 +1,5 @@
-import { test, expect, request } from '@playwright/test'
-import fs from 'fs'
+import { test, expect } from '@playwright/test'
+import { readingAPIPayload } from '../../src/utilities/readingAPI';
 
 // const baseUrl = "https://restful-booker.herokuapp.com"
 
@@ -34,7 +34,7 @@ test(`post with Manual payload`, async ({ request }) => {
 });
 
 test(`read post from json`, async({request})=>{
-let payload = await JSON.parse(fs.readFileSync("src/testData/apiData/CreateBooking.json","utf-8"))
+let payload = await readingAPIPayload("CreateBooking");
     let resp = await request.post(`${process.env.API_BASE}/booking`,
         {
             headers:
