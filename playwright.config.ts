@@ -8,8 +8,8 @@ import reportingLabs from './reporting-labs.config';
 import dotenv from 'dotenv';
 // import path from 'path';
 //get run time env
-const ENV =process.env.ENV || "qa"
-const result =dotenv.config({ path: `config/.env.${ENV}` });
+const ENV = process.env.ENV || "qa"
+const result = dotenv.config({ path: `config/.env.${ENV}` });
 /*
 console.log(`*** DotEnv Data = ${result} and the app url is => ${process.env.APP_URL!}`)
 console.log(`*** pwd is = ${process.env.APPPASSWORD!} and the app user name=> ${process.env.APPPASSWORD!}`)
@@ -26,9 +26,14 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  /*workers: process.env.CI ? 1 : undefined, */
+  workers: process.env.CI ? '50% ' : undefined,  //can pass as % #29 tp pass as number of workers for free version better to use %
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['html'], ["allure-playwright"],['reporting-labs', reportingLabs],],
+
+  reporter: [['html', {
+    outputFolder: 'reports/html-report',
+    open: 'never'
+  }], ["allure-playwright"], ['reporting-labs', reportingLabs],],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -38,19 +43,19 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    headless: false, // this for test later we can change it to true for headless mode
+    // headless: false, // this for test later we can change it to true for headless mode
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium-ui',
-      testIgnore:'**/api/**',
+      testIgnore: '**/api/**',
       use: { ...devices['Desktop Chrome'] },
     },
-{
+    {
       name: 'api',
-      testMatch:'**/api/*.spec.ts',
+      testMatch: '**/api/*.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
     /*   {
