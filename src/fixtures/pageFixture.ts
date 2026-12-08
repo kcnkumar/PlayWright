@@ -1,8 +1,8 @@
 import { test as baseTest } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage'
-import { CartPage } from '../pages/cartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+import { CartPage } from '../pages/CartPage';
 
 //define the type of fixture and pass respectives classes
 type pageFixtures = {
