@@ -1000,7 +1000,7 @@ jobs:
         env:
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
           MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
-          ALLURE_REPORT_URL: https://github.com/kcnkumar/PlayWright/
+          ALLURE_REPORT_URL: https://kcnkumar.github.io/PlayWright/
           TO_EMAILS: ${{ secrets.TO_EMAIL }}
 
 
