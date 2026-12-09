@@ -33,4 +33,4 @@ Thumbs.db
 
 # env files (credentials)
 config/.env.*
-! config/ .env.example
+!config/.env.example
