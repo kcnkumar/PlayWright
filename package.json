@@ -16,7 +16,7 @@
     "test: stage": "cross-env ENV=dev playwright test"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
