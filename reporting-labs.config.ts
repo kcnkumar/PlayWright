@@ -23,8 +23,8 @@ const config: ReportingLabsOptions = {
   // project: { name: 'ShopLite Web', version: '2.4.0', team: 'QA Platform', url: 'https://shoplite.example.com', description: '' },
   metadata: {                                         // chips in the header; `build` also labels the run in the trend
     env: process.env.TEST_ENV ?? 'local',
-    // build: process.env.BUILD_NUMBER ?? 'local',     // when missing, the CI run number is used
-    // branch: process.env.GIT_BRANCH ?? 'main',
+    build: process.env.BUILD_NUMBER ?? 'local',     // when missing, the CI run number is used
+    branch: process.env.GIT_BRANCH ?? 'main',
   },
   // env: { 'App version': '2.4.0', 'Test data': 'staging-seed-12' },   // extra rows on the Environment card
 
