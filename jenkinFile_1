@@ -24,8 +24,8 @@ pipeline {
                 echo 'CHECKOUT CODE'
 
                 git(
-                    url: 'https://github.com/PriyankaNigade18/PlaywrightFrmaeworkSA20263Testing.git',
-                    branch: 'master'
+                    url: 'https://github.com/kcnkumar/PlayWright.git',
+                    branch: 'main'
                 )
             }
         }
