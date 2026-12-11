@@ -206,16 +206,16 @@ pipeline {
                 try {
                     withCredentials([
                         string(
-                            credentialsId: 'mail_username',
+                            credentialsId: 'mailusername',
                             variable: 'MAIL_USERNAME'
                         ),
                         string(
-                            credentialsId: 'mail_password',
+                            credentialsId: 'mailapppassword',
                             variable: 'MAIL_APP_PASSWORD'
                         ),
                         string(
-                            credentialsId: 'student_email',
-                            variable: 'STUDENT_EMAILS'
+                            credentialsId: 'toemails',
+                            variable: 'TO_EMAILS'
                         )
                     ]) {
                         withEnv([
